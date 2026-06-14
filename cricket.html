@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cricket Analytics Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    color:white;
+    min-height:100vh;
+}
+
+header{
+    text-align:center;
+    padding:30px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(10px);
+    box-shadow:0 4px 15px rgba(0,0,0,0.3);
+}
+
+header h1{
+    font-size:40px;
+}
+
+header p{
+    color:#cbd5e1;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+    padding:30px 0;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    transition:0.4s;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card h2{
+    font-size:35px;
+    margin-bottom:10px;
+}
+
+.section-title{
+    margin:40px 0 20px;
+    font-size:28px;
+}
+
+.chart-box{
+    background:#1e293b;
+    padding:20px;
+    border-radius:20px;
+}
+
+.search-box{
+    margin:20px 0;
+}
+
+.search-box input{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+}
+
+.players{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.player-card{
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+    transition:0.3s;
+}
+
+.player-card:hover{
+    transform:scale(1.05);
+}
+
+.player-card h3{
+    color:#38bdf8;
+}
+
+.player-card p{
+    margin-top:8px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+    background:#1e293b;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+th{
+    background:#2563eb;
+    padding:12px;
+}
+
+td{
+    padding:12px;
+    text-align:center;
+    border-bottom:1px solid #334155;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+    background:#0f172a;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:#38bdf8;
+    color:black;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🏏 Cricket Analytics Dashboard</h1>
+    <p>IPL Teams, Players & Performance Insights</p>
+</header>
+
+<div class="container">
+
+    <button onclick="toggleTheme()">🌙 Toggle Theme</button>
+
+    <div class="cards">
+
+        <div class="card">
+            <h2>18,450</h2>
+            <p>Total Runs</p>
+        </div>
+
+        <div class="card">
+            <h2>725</h2>
+            <p>Total Wickets</p>
+        </div>
+
+        <div class="card">
+            <h2>74</h2>
+            <p>Total Matches</p>
+        </div>
+
+        <div class="card">
+            <h2>10</h2>
+            <p>Teams</p>
+        </div>
+
+    </div>
+
+    <h2 class="section-title">📊 Team Wins Analysis</h2>
+
+    <div class="chart-box">
+        <canvas id="teamChart"></canvas>
+    </div>
+
+    <h2 class="section-title">🔍 Search Player</h2>
+
+    <div class="search-box">
+        <input type="text" id="search"
+        placeholder="Search player name...">
+    </div>
+
+    <div class="players" id="players">
+
+        <div class="player-card">
+            <h3>Sai Sudharsan</h3>
+            <p>Runs : 759</p>
+            <p>Average : 54.2</p>
+            <p>Strike Rate : 156.8</p>
+        </div>
+
+        <div class="player-card">
+            <h3>Ayush Mhatre</h3>
+            <p>Runs : 412</p>
+            <p>Average : 37.4</p>
+            <p>Strike Rate : 148.3</p>
+        </div>
+
+        <div class="player-card">
+            <h3>Yashasvi Jaiswal</h3>
+            <p>Runs : 625</p>
+            <p>Average : 48.5</p>
+            <p>Strike Rate : 161.2</p>
+        </div>
+
+        <div class="player-card">
+            <h3>Tilak Varma</h3>
+            <p>Runs : 540</p>
+            <p>Average : 44.8</p>
+            <p>Strike Rate : 149.9</p>
+        </div>
+
+    </div>
+
+    <h2 class="section-title">🏆 Orange Cap Leaders</h2>
+
+    <table>
+        <tr>
+            <th>Rank</th>
+            <th>Player</th>
+            <th>Runs</th>
+        </tr>
+
+        <tr>
+            <td>1</td>
+            <td>Sai Sudharsan</td>
+            <td>759</td>
+        </tr>
+
+        <tr>
+            <td>2</td>
+            <td>Yashasvi Jaiswal</td>
+            <td>625</td>
+        </tr>
+
+        <tr>
+            <td>3</td>
+            <td>Tilak Varma</td>
+            <td>540</td>
+        </tr>
+    </table>
+
+    <h2 class="section-title">🎯 Purple Cap Leaders</h2>
+
+    <table>
+        <tr>
+            <th>Rank</th>
+            <th>Bowler</th>
+            <th>Wickets</th>
+        </tr>
+
+        <tr>
+            <td>1</td>
+            <td>Jasprit Bumrah</td>
+            <td>27</td>
+        </tr>
+
+        <tr>
+            <td>2</td>
+            <td>Mohammed Shami</td>
+            <td>25</td>
+        </tr>
+
+        <tr>
+            <td>3</td>
+            <td>Rashid Khan</td>
+            <td>24</td>
+        </tr>
+    </table>
+
+</div>
+
+<footer>
+    <p>© 2026 Cricket Analytics Dashboard | Built with HTML, CSS & JavaScript</p>
+</footer>
+
+<script>
+
+// Chart
+const ctx = document.getElementById('teamChart');
+
+new Chart(ctx,{
+    type:'bar',
+    data:{
+        labels:['RCB','CSK','MI','GT','SRH'],
+        datasets:[{
+            label:'Matches Won',
+            data:[10,9,8,9,7]
+        }]
+    },
+    options:{
+        responsive:true
+    }
+});
+
+// Search Player
+document.getElementById('search')
+.addEventListener('keyup',function(){
+
+let value=this.value.toLowerCase();
+
+document.querySelectorAll('.player-card')
+.forEach(card=>{
+
+card.style.display=
+card.innerText.toLowerCase().includes(value)
+? 'block'
+: 'none';
+
+});
+});
+
+// Dark / Light Theme
+let dark=true;
+
+function toggleTheme(){
+
+if(dark){
+document.body.style.background="#f5f5f5";
+document.body.style.color="black";
+dark=false;
+}
+else{
+document.body.style.background=
+"linear-gradient(135deg,#0f172a,#1e293b)";
+document.body.style.color="white";
+dark=true;
+}
+}
+
+</script>
+
+</body>
+</html>
